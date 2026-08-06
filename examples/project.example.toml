@@ -1,0 +1,44 @@
+[project]
+name = "mon-comic"
+version = 1
+source_language = "en"
+target_language = "fr-CA"
+reading_order = "ltr"
+
+[detection]
+engine = "opencv-white-bubbles"
+white_threshold = 235
+min_area_ratio = 0.002
+max_area_ratio = 0.35
+min_width = 40
+min_height = 30
+padding = 4
+
+[ocr]
+engine = "tesseract"
+language = "eng"
+minimum_confidence = 25.0
+tesseract_cmd = ""
+
+[translation]
+engine = "ollama"
+base_url = "http://127.0.0.1:11434"
+model = "auto"
+temperature = 0.2
+batch_size = 20
+timeout_seconds = 300
+
+[cleaning]
+engine = "opencv-inpaint"
+padding = 3
+inpaint_radius = 3.0
+
+[typesetting]
+engine = "pillow"
+font_path = ""
+min_font_size = 10
+max_font_size = 52
+margin = 12
+line_spacing = 1.05
+uppercase = false
+text_align = "center"

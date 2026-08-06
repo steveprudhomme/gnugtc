@@ -1,0 +1,67 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "gnu-comic-translator"
+version = "0.1.0"
+description = "Traducteur modulaire de comics et mangas en ligne de commande avec OCR local et Ollama"
+readme = "README.md"
+requires-python = ">=3.10"
+license = "GPL-3.0-or-later"
+authors = [{ name = "Contributeurs de GNU Comic Translator" }]
+keywords = ["comic", "manga", "ocr", "ollama", "traduction", "cli", "logiciel libre"]
+classifiers = [
+  "Development Status :: 3 - Alpha",
+  "Environment :: Console",
+  "Intended Audience :: End Users/Desktop",
+  "Natural Language :: French",
+  "Operating System :: Microsoft :: Windows",
+  "Operating System :: POSIX :: Linux",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3 :: Only",
+  "Topic :: Multimedia :: Graphics :: Editors",
+  "Topic :: Text Processing :: Linguistic",
+]
+dependencies = [
+  "Pillow>=10.0,<13",
+  "numpy>=1.26,<3",
+  "opencv-python-headless>=4.9,<5",
+  "requests>=2.31,<3",
+]
+
+[project.optional-dependencies]
+ocr-tesseract = ["pytesseract>=0.3.13,<1"]
+ocr-paddle = ["paddleocr>=2.7,<4", "paddlepaddle>=2.6,<4"]
+dev = [
+  "build>=1.2",
+  "pytest>=8.0",
+  "ruff>=0.6",
+]
+
+[project.scripts]
+gct = "gnu_comic_translator.cli:main"
+gnu-comic-translator = "gnu_comic_translator.cli:main"
+
+[project.entry-points."gnu_comic_translator.detectors"]
+# Les plugins externes peuvent déclarer leurs propres détecteurs ici.
+
+[project.entry-points."gnu_comic_translator.ocr_engines"]
+# Les plugins externes peuvent déclarer leurs propres moteurs OCR ici.
+
+[project.entry-points."gnu_comic_translator.translators"]
+# Les plugins externes peuvent déclarer leurs propres traducteurs ici.
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+addopts = "-q"
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
